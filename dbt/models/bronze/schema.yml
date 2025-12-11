@@ -1,49 +1,123 @@
 version: 2
 
 models:
-  - name: brnz_sales_orders
-    description: Staging model combining sales order headers and details
+  - name: brnz_customers
+    description: "Bronze layer customer data from AdventureWorks"
     columns:
-      - name: sales_order_id
-        description: Primary key for sales orders
+      - name: CustomerID
+        description: "Primary key for customer"
+        tests:
+          - unique
+          - not_null
+      - name: FirstName
+        description: "Customer first name (NULL for store customers)"
+      - name: LastName
+        description: "Customer last name (NULL for store customers)"
+      - name: EmailPromotion
+        description: "Email promotion preference"
+        tests:
+          - accepted_values:
+              values: [0, 1, 2]
+      - name: StoreID
+        description: "Store identifier"
+      - name: TerritoryID
+        description: "Sales territory"
+      - name: last_modified_date
+        description: "Last modified timestamp"
         tests:
           - not_null
-      - name: order_detail_id
-        description: Primary key for sales order details
+
+  - name: brnz_sales_orders
+    description: "Bronze layer sales order data combining headers and details"
+    columns:
+      - name: sales_order_id
+        description: "Primary key for sales orders"
         tests:
           - not_null
       - name: order_date
-        description: Date when the order was placed
+        description: "Date when the order was placed"
+        tests:
+          - not_null
+          - no_future_dates
       - name: due_date
-        description: Date when the order is due
+        description: "Date when the order is due"
       - name: ship_date
-        description: Date when the order was shipped
+        description: "Date when the order was shipped"
       - name: status
-        description: Current status of the order
+        description: "Current status of the order"
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6]
       - name: online_order_flag
-        description: Flag indicating if the order was placed online
+        description: "Flag indicating if the order was placed online"
       - name: sales_order_number
-        description: Unique sales order number
+        description: "Unique sales order number"
+        tests:
+          - not_null
       - name: purchase_order_number
-        description: Customer purchase order number
+        description: "Customer purchase order number"
       - name: customer_id
-        description: Foreign key reference to customer
+        description: "Foreign key reference to customer"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('brnz_customers')
+              field: CustomerID
       - name: sales_person_id
-        description: ID of the sales person
+        description: "ID of the sales person"
       - name: territory_id
-        description: Sales territory ID
+        description: "Sales territory ID"
+      - name: order_detail_id
+        description: "Primary key for sales order details"
+        tests:
+          - not_null
       - name: product_id
-        description: Foreign key reference to product
+        description: "Foreign key reference to product"
+        tests:
+          - not_null
       - name: order_qty
-        description: Quantity ordered
+        description: "Quantity ordered"
+        tests:
+          - positive_values
       - name: unit_price
-        description: Unit price of the product
+        description: "Unit price of the product"
+        tests:
+          - positive_values
       - name: unit_price_discount
-        description: Discount amount
+        description: "Discount amount"
       - name: line_total
-        description: Total amount for this line item
+        description: "Total amount for this line item"
+        tests:
+          - positive_values
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - sales_order_id
-            - order_detail_id 
+            - order_detail_id
+
+  - name: brnz_products
+    description: "Bronze layer product data from AdventureWorks"
+    columns:
+      - name: ProductID
+        description: "Primary key for product"
+        tests:
+          - unique
+          - not_null
+      - name: ProductName
+        description: "Name of the product"
+        tests:
+          - not_null
+      - name: ProductNumber
+        description: "Product number/SKU"
+      - name: ListPrice
+        description: "List price of the product"
+        tests:
+          - positive_values
+      - name: StandardCost
+        description: "Standard cost of the product"
+      - name: ProductSubcategoryID
+        description: "Foreign key to product subcategory"
+      - name: SubcategoryName
+        description: "Name of the subcategory"
+      - name: last_modified_date
+        description: "Last modified timestamp"

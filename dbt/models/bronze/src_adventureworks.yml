@@ -2,28 +2,81 @@ version: 2
 
 sources:
   - name: adventureworks
+    description: "AdventureWorks 2014 Sales source database"
     database: AdventureWorks2014
     schema: Sales
+    # Default freshness for all tables
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: ModifiedDate
     tables:
       - name: SalesOrderHeader
         description: Contains the sales order header information
+        freshness:
+          warn_after: {count: 6, period: hour}
+          error_after: {count: 12, period: hour}
+        columns:
+          - name: SalesOrderID
+            tests:
+              - unique
+              - not_null
+          - name: CustomerID
+            tests:
+              - not_null
       - name: SalesOrderDetail
         description: Contains the sales order detail line items
+        columns:
+          - name: SalesOrderDetailID
+            tests:
+              - unique
+              - not_null
       - name: Customer
         description: Contains customer information
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: CustomerID
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: ModifiedDate
+            description: "Last modification timestamp"
 
   - name: adventureworks_production
+    description: "AdventureWorks 2014 Production source database"
     database: AdventureWorks2014
     schema: Production
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: ModifiedDate
     tables:
       - name: Product
         description: Contains product information
+        columns:
+          - name: ProductID
+            tests:
+              - unique
+              - not_null
       - name: ProductSubcategory
         description: Contains product subcategory information
 
   - name: adventureworks_person
+    description: "AdventureWorks 2014 Person source database"
     database: AdventureWorks2014
     schema: Person
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: ModifiedDate
     tables:
       - name: Person
-        description: Contains person information 
+        description: Contains person information
+        columns:
+          - name: BusinessEntityID
+            tests:
+              - unique
+              - not_null

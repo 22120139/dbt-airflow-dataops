@@ -13,10 +13,55 @@ dbt_airflow_project:
       windows_login: False
       encrypt: False
       trust_cert: True
-      threads: 4  # Number of concurrent operations
-      timeout_seconds: 300  # Query timeout in seconds
-      retries: 3  # Number of retries for failed operations
-      authentication: sql  # Explicitly specify SQL authentication
-      keepalives_idle: 0  # Disable keepalive to prevent connection issues
-      application_name: dbt_airflow_project  # Identify the application in SQL Server
-      retry_on_error: True  # Enable automatic retries on transient errors 
+      threads: 4
+      timeout_seconds: 300
+      retries: 3
+      authentication: sql
+      keepalives_idle: 0
+      application_name: dbt_airflow_project
+      retry_on_error: True
+
+    ci:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'
+      server: host.docker.internal
+      port: 1433
+      database: AdventureWorks2014_CI
+      schema: dbo
+      user: "{{ env_var('DBT_CI_USER', 'imrandbtnew') }}"
+      password: "{{ env_var('DBT_CI_PASSWORD', 'Imran@12345') }}"
+      windows_login: False
+      encrypt: False
+      trust_cert: True
+      threads: 2
+      timeout_seconds: 300
+
+    staging:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'
+      server: "{{ env_var('STAGING_SQL_SERVER', 'host.docker.internal') }}"
+      port: 1433
+      database: AdventureWorks2014_Staging
+      schema: dbo
+      user: "{{ env_var('STAGING_SQL_USER', 'imrandbtnew') }}"
+      password: "{{ env_var('STAGING_SQL_PASSWORD', 'Imran@12345') }}"
+      windows_login: False
+      encrypt: False
+      trust_cert: True
+      threads: 8
+      timeout_seconds: 300
+
+    prod:
+      type: sqlserver
+      driver: 'ODBC Driver 17 for SQL Server'
+      server: "{{ env_var('PROD_SQL_SERVER', 'host.docker.internal') }}"
+      port: 1433
+      database: AdventureWorks2014_Prod
+      schema: dbo
+      user: "{{ env_var('PROD_SQL_USER', 'imrandbtnew') }}"
+      password: "{{ env_var('PROD_SQL_PASSWORD') }}"
+      windows_login: False
+      encrypt: False
+      trust_cert: True
+      threads: 16
+      timeout_seconds: 300

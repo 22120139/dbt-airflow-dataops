@@ -1,7 +1,34 @@
-# DBT and Airflow Data Pipeline Project
+# DBT + Airflow + SQL Server DataOps Project
 
 ![DBT CI](https://github.com/YOUR_USERNAME/dbt-airflow-dataops/workflows/DBT%20CI%20Pipeline/badge.svg)
 ![Python Quality](https://github.com/YOUR_USERNAME/dbt-airflow-dataops/workflows/Python%20Code%20Quality/badge.svg)
+
+## DataOps Implementation
+
+This project implements a comprehensive DataOps framework including:
+
+- **CI/CD Pipeline**: Automated testing and deployment with GitHub Actions
+- **Automated Testing**: Schema tests, custom tests, and data quality validations
+- **Monitoring & Alerting**: Pipeline monitoring with logging and Slack alerts
+- **Data Quality Framework**: Great Expectations integration
+- **Multi-Environment Deployment**: Dev, staging, and production configurations
+- **Incident Response**: Runbooks and health checks
+
+### Quick Start Commands
+
+```bash
+# Run health check
+python scripts/health_check.py
+
+# Deploy to staging
+./scripts/deploy.sh staging staging
+
+# Run smoke tests
+python scripts/smoke_tests.py --server localhost --database AdventureWorks2014
+
+# Run DBT tests
+docker exec dbt_airflow_project-dbt-1 dbt test
+```
 
 ## Project Overview
 This project implements an automated data transformation pipeline using DBT (Data Build Tool) and Apache Airflow. The pipeline extracts data from SQL Server, transforms it using DBT models, and loads it into a target database, following modern data engineering best practices.
