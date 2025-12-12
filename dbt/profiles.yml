@@ -4,12 +4,12 @@ dbt_airflow_project:
     dev:
       type: sqlserver
       driver: 'ODBC Driver 17 for SQL Server'
-      server: host.docker.internal
+      server: sqlserver
       port: 1433
       database: AdventureWorks2014
       schema: dbo
-      user: imrandbtnew
-      password: 'Imran@12345'
+      user: sa
+      password: 'YourStrong@Passw0rd'
       windows_login: False
       encrypt: False
       trust_cert: True
@@ -24,12 +24,12 @@ dbt_airflow_project:
     ci:
       type: sqlserver
       driver: 'ODBC Driver 17 for SQL Server'
-      server: host.docker.internal
+      server: sqlserver
       port: 1433
       database: AdventureWorks2014_CI
       schema: dbo
-      user: "{{ env_var('DBT_CI_USER', 'imrandbtnew') }}"
-      password: "{{ env_var('DBT_CI_PASSWORD', 'Imran@12345') }}"
+      user: "{{ env_var('DBT_CI_USER', 'sa') }}"
+      password: "{{ env_var('DBT_CI_PASSWORD', 'YourStrong@Passw0rd') }}"
       windows_login: False
       encrypt: False
       trust_cert: True
@@ -39,12 +39,12 @@ dbt_airflow_project:
     staging:
       type: sqlserver
       driver: 'ODBC Driver 17 for SQL Server'
-      server: "{{ env_var('STAGING_SQL_SERVER', 'host.docker.internal') }}"
+      server: "{{ env_var('STAGING_SQL_SERVER', 'sqlserver') }}"
       port: 1433
       database: AdventureWorks2014_Staging
       schema: dbo
-      user: "{{ env_var('STAGING_SQL_USER', 'imrandbtnew') }}"
-      password: "{{ env_var('STAGING_SQL_PASSWORD', 'Imran@12345') }}"
+      user: "{{ env_var('STAGING_SQL_USER', 'sa') }}"
+      password: "{{ env_var('STAGING_SQL_PASSWORD', 'YourStrong@Passw0rd') }}"
       windows_login: False
       encrypt: False
       trust_cert: True
@@ -54,11 +54,11 @@ dbt_airflow_project:
     prod:
       type: sqlserver
       driver: 'ODBC Driver 17 for SQL Server'
-      server: "{{ env_var('PROD_SQL_SERVER', 'host.docker.internal') }}"
+      server: "{{ env_var('PROD_SQL_SERVER', 'sqlserver') }}"
       port: 1433
       database: AdventureWorks2014_Prod
       schema: dbo
-      user: "{{ env_var('PROD_SQL_USER', 'imrandbtnew') }}"
+      user: "{{ env_var('PROD_SQL_USER', 'sa') }}"
       password: "{{ env_var('PROD_SQL_PASSWORD') }}"
       windows_login: False
       encrypt: False
